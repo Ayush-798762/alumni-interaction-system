@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function Login() {
+function Login({ goToRegister }) {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -82,6 +82,15 @@ function Login() {
               border: "1px solid #ccc"
             }}
           />
+          <p style={{ marginTop: "15px" }}>
+  Don't have an account?{" "}
+  <span
+    style={{ color: "blue", cursor: "pointer" }}
+    onClick={goToRegister}
+  >
+    Register
+  </span>
+</p>
 
           <button
             type="submit"

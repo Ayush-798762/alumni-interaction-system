@@ -1,9 +1,18 @@
+import { useState } from "react";
 import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 function App() {
+
+  const [page, setPage] = useState("login");
+
   return (
     <div>
-      <Login />
+      {page === "login" ? (
+        <Login goToRegister={() => setPage("register")} />
+      ) : (
+        <Register goToLogin={() => setPage("login")} />
+      )}
     </div>
   );
 }
