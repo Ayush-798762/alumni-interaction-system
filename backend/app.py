@@ -1,44 +1,79 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
+from pymongo import MongoClient
 
 app = Flask(__name__)
-CORS(app)   # React connect ke liye important
+CORS(app)
 
-# Dummy users (database ki jagah)
-users = [
-    {"email": "test@gmail.com", "password": "1234"},
-    {"email": "admin@gmail.com", "password": "admin123"}
-]
+# MongoDB Connection
+client = MongoClient("mongodb://localhost:27017/")
+db = client["alumni_db"]
+users_collection = db["users"]
 
-# Home route (test ke liye)
+# Home route
 @app.route("/")
 def home():
     return "Backend running 🚀"
 
-# Login API
+
+# 🔹 REGISTER API
+@app.route("/register", methods=["POST"])
+def register():
+    try:
+        data = request.get_json()
+
+        name = data.get("name")
+        email = data.get("email")
+        password = data.get("password")
+        role = data.get("role")
+
+        # Check if user already exists
+        if users_collection.find_one({"email": email}):
+            return jsonify({
+                "status": "error",
+                "message": "User already exists"
+            })
+
+        # Insert into DB
+        users_collection.insert_one({
+            "name": name,
+            "email": email,
+            "password": password,
+            "role": role
+        })
+
+        return jsonify({
+            "status": "success",
+            "message": f"{role.capitalize()} registered successfully"
+        })
+
+    except Exception as e:
+        print("Error:", e)
+        return jsonify({
+            "status": "error",
+            "message": "Registration failed"
+        })
+
+
+# 🔹 LOGIN API
 @app.route("/login", methods=["POST"])
 def login():
     try:
         data = request.get_json()
 
-        if not data:
-            return jsonify({
-                "status": "error",
-                "message": "No data received"
-            })
-
         email = data.get("email")
         password = data.get("password")
 
-        print("Received:", email, password)  # 👈 debug
+        user = users_collection.find_one({
+            "email": email,
+            "password": password
+        })
 
-        # Check user
-        for user in users:
-            if user["email"] == email and user["password"] == password:
-                return jsonify({
-                    "status": "success",
-                    "message": "Login successful"
-                })
+        if user:
+            return jsonify({
+                "status": "success",
+                "message": f"Welcome {user['name']} ({user['role']})"
+            })
 
         return jsonify({
             "status": "error",

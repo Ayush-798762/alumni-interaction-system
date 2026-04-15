@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "../App.css";
 
 function Register({ goToLogin }) {
 
@@ -23,6 +24,7 @@ function Register({ goToLogin }) {
 
       if (data.status === "success") {
         alert("✅ " + data.message);
+        goToLogin();
       } else {
         alert("❌ " + data.message);
       }
@@ -34,24 +36,11 @@ function Register({ goToLogin }) {
   };
 
   return (
-    <div style={{
-      height: "100vh",
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      background: "linear-gradient(135deg, #43cea2, #185a9d)"
-    }}>
+    <div className="container">
 
-      <div style={{
-        background: "#fff",
-        padding: "40px",
-        borderRadius: "15px",
-        width: "350px",
-        boxShadow: "0 10px 25px rgba(0,0,0,0.2)",
-        textAlign: "center"
-      }}>
+      <div className="card">
 
-        <h2 style={{ marginBottom: "20px" }}>Register</h2>
+        <h2>Register</h2>
 
         <form onSubmit={handleSubmit}>
 
@@ -61,13 +50,6 @@ function Register({ goToLogin }) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
-            style={{
-              width: "100%",
-              padding: "10px",
-              marginBottom: "15px",
-              borderRadius: "8px",
-              border: "1px solid #ccc"
-            }}
           />
 
           <input
@@ -76,13 +58,6 @@ function Register({ goToLogin }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            style={{
-              width: "100%",
-              padding: "10px",
-              marginBottom: "15px",
-              borderRadius: "8px",
-              border: "1px solid #ccc"
-            }}
           />
 
           <input
@@ -91,55 +66,21 @@ function Register({ goToLogin }) {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            style={{
-              width: "100%",
-              padding: "10px",
-              marginBottom: "15px",
-              borderRadius: "8px",
-              border: "1px solid #ccc"
-            }}
           />
 
-          {/* Role selection */}
-          <select
-            value={role}
-            onChange={(e) => setRole(e.target.value)}
-            style={{
-              width: "100%",
-              padding: "10px",
-              marginBottom: "20px",
-              borderRadius: "8px"
-            }}
-          >
+          <select value={role} onChange={(e) => setRole(e.target.value)}>
             <option value="student">Student</option>
             <option value="alumni">Alumni</option>
           </select>
 
-          <button
-            type="submit"
-            style={{
-              width: "100%",
-              padding: "10px",
-              background: "#43cea2",
-              color: "#fff",
-              border: "none",
-              borderRadius: "8px",
-              cursor: "pointer"
-            }}
-          >
-            Register
-          </button>
+          <button type="submit">Register</button>
 
         </form>
-        <p style={{ marginTop: "15px" }}>
-  Already have an account?{" "}
-  <span
-    style={{ color: "blue", cursor: "pointer" }}
-    onClick={goToLogin}
-  >
-    Login
-  </span>
-</p>
+
+        <p className="link-text">
+          Already have an account?{" "}
+          <span onClick={goToLogin}>Login</span>
+        </p>
 
       </div>
 

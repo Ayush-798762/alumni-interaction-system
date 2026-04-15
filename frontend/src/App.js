@@ -1,47 +1,33 @@
 import { useState } from "react";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Dashboard from "./pages/Dasboard";
 
 function App() {
 
   const [page, setPage] = useState("login");
+  const [user, setUser] = useState(null);
 
   return (
     <div>
       {page === "login" ? (
-        <Login goToRegister={() => setPage("register")} />
-      ) : (
+        <Login 
+          goToRegister={() => setPage("register")} 
+          onLogin={(userData) => {
+            setUser(userData);
+            setPage("dashboard");
+          }}
+        />
+      ) : page === "register" ? (
         <Register goToLogin={() => setPage("login")} />
+      ) : (
+        <Dashboard 
+          user={user} 
+          logout={() => setPage("login")} 
+        />
       )}
     </div>
   );
 }
 
 export default App;
-/*
-import logo from './logo.svg';
-import './App.css';
-
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
-
-export default App;
-*/

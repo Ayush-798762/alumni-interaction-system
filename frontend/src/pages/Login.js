@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function Login({ goToRegister }) {
+function Login({ goToRegister, onLogin }) {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -20,8 +20,14 @@ function Login({ goToRegister }) {
       const data = await res.json();
 
       if (data.status === "success") {
-        alert("✅ " + data.message);
-      } else {
+  alert("✅ " + data.message);
+
+  onLogin({
+    name: data.message.split(" ")[1],
+    email: email,
+    role: "student"
+  });
+} else {
         alert("❌ " + data.message);
       }
 
@@ -49,7 +55,7 @@ function Login({ goToRegister }) {
         textAlign: "center"
       }}>
 
-        <h2 style={{ marginBottom: "20px" }}>Alumni Login</h2>
+        <h2 style={{ marginBottom: "20px" }}>Login</h2>
 
         <form onSubmit={handleSubmit}>
 
@@ -82,15 +88,6 @@ function Login({ goToRegister }) {
               border: "1px solid #ccc"
             }}
           />
-          <p style={{ marginTop: "15px" }}>
-  Don't have an account?{" "}
-  <span
-    style={{ color: "blue", cursor: "pointer" }}
-    onClick={goToRegister}
-  >
-    Register
-  </span>
-</p>
 
           <button
             type="submit"
@@ -108,6 +105,16 @@ function Login({ goToRegister }) {
           </button>
 
         </form>
+
+        <p style={{ marginTop: "15px" }}>
+          Don't have an account?{" "}
+          <span
+            style={{ color: "blue", cursor: "pointer" }}
+            onClick={goToRegister}
+          >
+            Register
+          </span>
+        </p>
 
       </div>
 
